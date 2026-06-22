@@ -1,0 +1,48 @@
+services:
+  # ── FastAPI backend ────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - .env                     # DATABASE_URL, CORS_ORIGINS, LOW_STOCK_THRESHOLD
+    expose:
+      - "8000"                   # internal only — Nginx proxies externally
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # ── React frontend (static build served by 'serve') ───────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    expose:
+      - "3000"                   # internal only — Nginx proxies externally
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Nginx reverse proxy ───────────────────────────────────────────────────
+  # Single entry point on port 80:
+  #   /api/* → backend:8000
+  #   /      → frontend:3000
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"                  # exposed to the host
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+# NOTE: No 'db' service — persistence is handled by Neon (managed Postgres).
+# Data survives docker-compose down -v because it lives in Neon's cloud,
+# not in a local volume. This is a deliberate engineering choice.

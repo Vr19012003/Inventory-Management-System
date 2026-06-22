@@ -1,0 +1,6 @@
+import client from './client';
+
+export const getCustomers   = (params) => client.get('/customers', { params });
+export const getCustomer    = (id)     => client.get(`/customers/${id}`);
+export const createCustomer = (data)   => client.post('/customers', data);
+export const deleteCustomer = (id)     => client.delete(`/customers/${id}`);
