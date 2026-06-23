@@ -11,9 +11,21 @@ import useAppStore from '../store/appStore';
 
 // ---- Order status badge ----
 function StatusBadge({ status }) {
-  if (status === 'confirmed') return <span className="badge-green">Confirmed</span>;
-  if (status === 'pending')   return <span className="badge-yellow">Pending</span>;
-  return <span className="badge-gray">Cancelled</span>;
+  if (status === 'completed' || status === 'confirmed') return (
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-secondary-container/20 text-on-secondary-container">
+      Completed
+    </span>
+  );
+  if (status === 'pending') return (
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-tertiary-container/10 text-tertiary">
+      Pending
+    </span>
+  );
+  return (
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-error-container/20 text-error">
+      Cancelled
+    </span>
+  );
 }
 
 // ---- Create Order Modal ----
@@ -84,23 +96,26 @@ function CreateOrderModal({ onClose, onSaved }) {
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-panel max-w-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between p-6 border-b border-surface-100 dark:border-surface-800">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Create Order</h2>
-          <button onClick={onClose} className="text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors">
-            <X className="w-5 h-5" />
+    <div className="modal-overlay fixed inset-0 bg-on-background/40 backdrop-blur-sm z-40" onClick={onClose}>
+      <div className="fixed top-0 right-0 h-full w-full max-w-lg bg-surface-container-lowest shadow-2xl z-50 flex flex-col transition-transform" onClick={(e) => e.stopPropagation()}>
+        <div className="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-lowest">
+          <h2 className="font-headline-lg text-headline-lg text-on-surface">Create Order</h2>
+          <button onClick={onClose} className="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant">
+            <span className="material-symbols-outlined">close</span>
           </button>
         </div>
 
         {loadingData ? (
-          <div className="p-8 text-center text-surface-500 dark:text-surface-400">Loading…</div>
+          <div className="p-8 text-center text-on-surface-variant flex-1 flex items-center justify-center">
+            <span className="material-symbols-outlined animate-spin text-[32px]">sync</span>
+          </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 space-y-5">
+          <form className="flex-1 overflow-y-auto px-8 py-8 flex flex-col">
+            <div className="space-y-6 flex-1">
             {/* Customer */}
-            <div>
-              <label className="label">Customer *</label>
-              <select id="order-customer" className="input" value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
+            <div className="space-y-2">
+              <label className="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Customer *</label>
+              <select id="order-customer" className="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none" value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
                 <option value="">Select a customer…</option>
                 {customers.map((c) => (
                   <option key={c.id} value={c.id}>{c.full_name} ({c.email})</option>
@@ -110,15 +125,14 @@ function CreateOrderModal({ onClose, onSaved }) {
             </div>
 
             {/* Line items */}
-            <div>
+            <div className="space-y-2 mt-6">
               <div className="flex items-center justify-between mb-2">
-                <label className="label mb-0">Line Items *</label>
-                <button type="button" onClick={addItem} className="btn-secondary btn-sm">
-                  <Plus className="w-3 h-3" /> Add Item
+                <label className="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Line Items *</label>
+                <button type="button" onClick={addItem} className="flex items-center gap-1 text-primary hover:bg-surface-container px-2 py-1 rounded transition-colors text-label-md font-bold">
+                  <span className="material-symbols-outlined text-[16px]">add</span> Add Item
                 </button>
               </div>
 
-              <div className="space-y-3">
                 {items.map((item, i) => {
                   const selectedProduct = products.find((p) => String(p.id) === String(item.product_id));
                   return (
@@ -126,7 +140,7 @@ function CreateOrderModal({ onClose, onSaved }) {
                       <div className="flex-1">
                         <select
                           id={`order-product-${i}`}
-                          className="input"
+                          className="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none"
                           value={item.product_id}
                           onChange={(e) => updateItem(i, 'product_id', e.target.value)}
                         >
@@ -137,47 +151,44 @@ function CreateOrderModal({ onClose, onSaved }) {
                             </option>
                           ))}
                         </select>
-                        {errors[`product_${i}`] && <p className="text-xs text-danger-500 mt-0.5">{errors[`product_${i}`]}</p>}
+                        {errors[`product_${i}`] && <p className="text-xs text-error mt-0.5">{errors[`product_${i}`]}</p>}
                       </div>
-                      <div className="w-20">
+                      <div className="w-24">
                         <input
                           id={`order-qty-${i}`}
                           type="number"
                           min="1"
                           max={selectedProduct?.quantity_in_stock || 9999}
-                          className="input"
+                          className="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none"
                           value={item.quantity}
                           onChange={(e) => updateItem(i, 'quantity', e.target.value)}
                         />
-                        {errors[`qty_${i}`] && <p className="text-xs text-danger-500 mt-0.5">{errors[`qty_${i}`]}</p>}
+                        {errors[`qty_${i}`] && <p className="text-xs text-error mt-0.5">{errors[`qty_${i}`]}</p>}
                       </div>
                       {items.length > 1 && (
                         <button type="button" onClick={() => removeItem(i)}
-                          className="btn-secondary btn-sm mt-0 p-2">
-                          <Minus className="w-3 h-3" />
+                          className="p-3 hover:bg-error-container/20 rounded-xl text-error transition-all flex-shrink-0">
+                          <span className="material-symbols-outlined text-[20px]">delete</span>
                         </button>
                       )}
                     </div>
                   );
                 })}
               </div>
-              {errors.duplicate && <p className="text-xs text-danger-500 mt-1">{errors.duplicate}</p>}
-            </div>
+              {errors.duplicate && <p className="text-xs text-error mt-1">{errors.duplicate}</p>}
 
             {/* Estimated total */}
-            <div className="bg-surface-50 dark:bg-surface-800 rounded-xl p-4 flex items-center justify-between">
-              <span className="text-sm text-surface-600 dark:text-surface-400 font-medium">Estimated Total</span>
-              <span className="text-xl font-bold text-primary-600 dark:text-primary-400">
+            <div className="p-6 bg-surface-container-low rounded-2xl border border-outline-variant/30 flex items-center justify-between mt-8">
+              <span className="font-label-md text-label-md text-on-surface-variant uppercase">Estimated Total</span>
+              <span className="text-[24px] font-bold text-primary">
                 ${estimatedTotal.toFixed(2)}
               </span>
             </div>
-            <p className="text-xs text-surface-400 dark:text-surface-500 -mt-3">
-              Final total is calculated server-side from current product prices.
-            </p>
-
-            <div className="flex justify-end gap-3 pt-2">
-              <button type="button" onClick={onClose} className="btn-secondary" disabled={loading}>Cancel</button>
-              <button id="order-submit-btn" type="submit" className="btn-primary" disabled={loading}>
+            
+            </div>
+            <div className="px-8 py-6 border-t border-outline-variant/20 flex gap-4 bg-surface-container-lowest -mx-8 -mb-8 mt-6">
+              <button type="button" onClick={onClose} className="flex-1 px-6 py-3 border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container transition-all" disabled={loading}>Cancel</button>
+              <button id="order-submit-btn" onClick={handleSubmit} type="button" className="flex-1 px-6 py-3 bg-primary text-on-primary rounded-xl font-body-md text-body-md shadow-md hover:brightness-110 active:scale-95 transition-all" disabled={loading}>
                 {loading ? 'Creating…' : 'Place Order'}
               </button>
             </div>
@@ -234,45 +245,48 @@ export default function Orders() {
 
   const columns = [
     {
-      key: 'id', header: 'Order #', sortable: true,
-      render: (r) => <span className="font-mono font-semibold text-primary-600 dark:text-primary-400">#{r.id}</span>,
+      key: 'id', header: 'ORDER ID', sortable: true,
+      render: (r) => <span className="font-label-md text-label-md text-primary">#ORD-{r.id}</span>,
     },
     {
-      key: 'customer_name', header: 'Customer', sortable: true,
+      key: 'customer_name', header: 'CUSTOMER NAME', sortable: true,
+      render: (r) => {
+        const initials = (r.customer_name || 'U').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        return (
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center font-bold text-[10px] text-primary flex-shrink-0">{initials}</div>
+            <span className="font-body-md text-body-md text-on-surface">{r.customer_name || '—'}</span>
+          </div>
+        )
+      },
+    },
+    {
+      key: 'items', header: 'ITEMS COUNT',
       render: (r) => (
-        <div>
-          <div className="font-medium text-surface-900 dark:text-surface-100">{r.customer_name || '—'}</div>
-          <div className="text-xs text-surface-400">{r.customer_email}</div>
-        </div>
+        <span className="font-body-md text-body-md text-on-surface">{r.items?.length ?? 0} item{r.items?.length !== 1 ? 's' : ''}</span>
       ),
     },
     {
-      key: 'total_amount', header: 'Total', sortable: true,
-      render: (r) => <span className="font-semibold">${parseFloat(r.total_amount).toFixed(2)}</span>,
+      key: 'total_amount', header: 'TOTAL AMOUNT', sortable: true,
+      render: (r) => <span className="font-body-md text-body-md font-semibold text-on-surface">${parseFloat(r.total_amount).toFixed(2)}</span>,
     },
     {
-      key: 'status', header: 'Status',
+      key: 'status', header: 'STATUS',
       render: (r) => <StatusBadge status={r.status} />,
     },
     {
-      key: 'items', header: 'Items',
-      render: (r) => (
-        <span className="badge-blue">{r.items?.length ?? 0} item{r.items?.length !== 1 ? 's' : ''}</span>
-      ),
+      key: 'created_at', header: 'DATE',
+      render: (r) => <span className="font-body-sm text-body-sm text-on-surface-variant">{new Date(r.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric'})}</span>,
     },
     {
-      key: 'created_at', header: 'Date',
-      render: (r) => new Date(r.created_at).toLocaleDateString(),
-    },
-    {
-      key: 'actions', header: 'Actions',
+      key: 'actions', header: 'ACTION',
       render: (r) => (
         <div className="flex items-center gap-2">
-          <Link id={`view-order-${r.id}`} to={`/orders/${r.id}`} className="btn-secondary btn-sm">
-            <Eye className="w-3 h-3" /> View
+          <Link id={`view-order-${r.id}`} to={`/orders/${r.id}`} className="text-primary font-label-md text-label-md hover:underline pr-2">
+            View
           </Link>
-          <button id={`delete-order-${r.id}`} onClick={() => setDeleteTarget(r)} className="btn-danger btn-sm">
-            <Trash2 className="w-3 h-3" />
+          <button id={`delete-order-${r.id}`} onClick={() => setDeleteTarget(r)} className="p-2 hover:bg-error-container/20 rounded-lg text-error opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="material-symbols-outlined text-[20px]">delete</span>
           </button>
         </div>
       ),
@@ -280,12 +294,67 @@ export default function Orders() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-50">Orders</h1>
-        <p className="text-surface-500 dark:text-surface-400 text-sm mt-1">
-          Create and manage customer orders. Cancelling an order restores stock automatically.
-        </p>
+    <div className="animate-fade-in pb-container-padding pt-2">
+      <div className="flex justify-between items-end mb-8">
+        <div>
+          <h2 className="font-display-sm text-display-sm text-on-surface tracking-tight">Orders</h2>
+          <p className="text-on-surface-variant font-body-md mt-1">
+            Create and manage customer orders. Cancelling an order restores stock automatically.
+          </p>
+        </div>
+      </div>
+      
+      {/* Stats Overview - Bento Style */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-8">
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+              <span className="material-symbols-outlined">shopping_cart</span>
+            </div>
+          </div>
+          <p className="text-on-surface-variant font-label-md text-label-md">Total Orders</p>
+          <h3 className="font-display-sm text-display-sm mt-1">{orders.length.toLocaleString()}</h3>
+        </div>
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+              <span className="material-symbols-outlined">pending_actions</span>
+            </div>
+          </div>
+          <p className="text-on-surface-variant font-label-md text-label-md">Pending Fulfillment</p>
+          <h3 className="font-display-sm text-display-sm mt-1">
+            {orders.filter(o => o.status === 'pending').length}
+          </h3>
+        </div>
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+              <span className="material-symbols-outlined">check_circle</span>
+            </div>
+          </div>
+          <p className="text-on-surface-variant font-label-md text-label-md">Completed Today</p>
+          <h3 className="font-display-sm text-display-sm mt-1">
+            {orders.filter(o => {
+              if (o.status !== 'completed' && o.status !== 'confirmed') return false;
+              const today = new Date().toDateString();
+              return new Date(o.created_at).toDateString() === today;
+            }).length}
+          </h3>
+        </div>
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+              <span className="material-symbols-outlined">payments</span>
+            </div>
+          </div>
+          <p className="text-on-surface-variant font-label-md text-label-md">Total Revenue</p>
+          <h3 className="font-display-sm text-display-sm mt-1">
+            ${orders.reduce((sum, o) => {
+              if (o.status === 'completed' || o.status === 'confirmed') return sum + parseFloat(o.total_amount);
+              return sum;
+            }, 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </h3>
+        </div>
       </div>
 
       <DataTable

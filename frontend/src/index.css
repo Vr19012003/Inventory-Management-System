@@ -5,24 +5,57 @@
 /* -------------------------------------------------------------------------
    Design tokens & CSS custom properties
    ------------------------------------------------------------------------- */
-:root {
-  --color-bg:       #f8fafc;
-  --color-surface:  #ffffff;
-  --color-border:   #e2e8f0;
-  --color-text:     #0f172a;
-  --color-muted:    #64748b;
-  --color-primary:  #4f46e5;
-  --color-primary-hover: #4338ca;
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
-
-.dark {
-  --color-bg:       #0f172a;
-  --color-surface:  #1e293b;
-  --color-border:   #334155;
-  --color-text:     #f1f5f9;
-  --color-muted:    #94a3b8;
-  --color-primary:  #6366f1;
-  --color-primary-hover: #818cf8;
+:root {
+  --color-surface-dim: #cbdbf5;
+  --color-inverse-surface: #213145;
+  --color-on-secondary-container: #00714d;
+  --color-on-background: #0b1c30;
+  --color-tertiary-container: #885500;
+  --color-on-tertiary-fixed-variant: #653e00;
+  --color-on-tertiary-container: #ffd4a4;
+  --color-surface-container-lowest: #ffffff;
+  --color-tertiary-fixed-dim: #ffb95f;
+  --color-outline: #777587;
+  --color-surface-container-highest: #d3e4fe;
+  --color-background: #f8f9ff;
+  --color-surface-container-high: #dce9ff;
+  --color-tertiary-fixed: #ffddb8;
+  --color-on-primary-fixed-variant: #3323cc;
+  --color-inverse-primary: #c3c0ff;
+  --color-surface: #f8f9ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-bright: #f8f9ff;
+  --color-tertiary: #684000;
+  --color-on-surface-variant: #464555;
+  --color-on-secondary-fixed-variant: #005236;
+  --color-on-error-container: #93000a;
+  --color-on-error: #ffffff;
+  --color-error: #ba1a1a;
+  --color-secondary-fixed: #6ffbbe;
+  --color-inverse-on-surface: #eaf1ff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-variant: #d3e4fe;
+  --color-on-primary-container: #dad7ff;
+  --color-surface-tint: #4d44e3;
+  --color-secondary-fixed-dim: #4edea3;
+  --color-on-primary-fixed: #0f0069;
+  --color-on-secondary-fixed: #002113;
+  --color-on-tertiary: #ffffff;
+  --color-primary-fixed: #e2dfff;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed-dim: #c3c0ff;
+  --color-secondary-container: #6cf8bb;
+  --color-on-secondary: #ffffff;
+  --color-primary: #3525cd;
+  --color-primary-container: #4f46e5;
+  --color-on-surface: #0b1c30;
+  --color-on-tertiary-fixed: #2a1700;
+  --color-outline-variant: #c7c4d8;
+  --color-error-container: #ffdad6;
+  --color-secondary: #006c49;
 }
 
 /* -------------------------------------------------------------------------
@@ -35,7 +68,7 @@ html {
 }
 
 body {
-  @apply bg-surface-50 dark:bg-surface-950 text-surface-900 dark:text-surface-100;
+  @apply bg-background text-on-background;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -43,12 +76,18 @@ body {
 }
 
 /* -------------------------------------------------------------------------
-   Custom scrollbar
+   Custom scrollbar (Stitch UI)
    ------------------------------------------------------------------------- */
-::-webkit-scrollbar           { width: 6px; height: 6px; }
-::-webkit-scrollbar-track     { @apply bg-surface-100 dark:bg-surface-900; }
-::-webkit-scrollbar-thumb     { @apply bg-surface-300 dark:bg-surface-600 rounded-full; }
-::-webkit-scrollbar-thumb:hover { @apply bg-surface-400 dark:bg-surface-500; }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #d3e4fe;
+    border-radius: 10px;
+}
 
 /* -------------------------------------------------------------------------
    Component utilities
@@ -56,21 +95,21 @@ body {
 @layer components {
   /* Card */
   .card {
-    @apply bg-white dark:bg-surface-800 rounded-2xl border border-surface-200 dark:border-surface-700 shadow-card;
+    @apply bg-surface-container-lowest border border-outline-variant shadow-sm rounded-2xl;
   }
 
   /* Input */
   .input {
-    @apply w-full px-3 py-2 rounded-xl border border-surface-200 dark:border-surface-600
-           bg-white dark:bg-surface-700 text-surface-900 dark:text-surface-100
-           placeholder-surface-400 dark:placeholder-surface-500
-           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+    @apply w-full px-3 py-2 rounded-xl border border-outline-variant
+           bg-surface-container-lowest text-on-surface
+           placeholder-on-surface-variant
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
            transition-all duration-150 text-sm;
   }
 
   /* Label */
   .label {
-    @apply block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1;
+    @apply block text-sm font-medium text-on-surface-variant mb-1;
   }
 
   /* Button variants */
@@ -80,15 +119,13 @@ body {
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500
-           dark:bg-primary-500 dark:hover:bg-primary-600 shadow-sm;
+    @apply btn bg-primary text-on-primary hover:bg-primary-container shadow-sm;
   }
   .btn-secondary {
-    @apply btn bg-surface-100 text-surface-700 hover:bg-surface-200 focus:ring-surface-400
-           dark:bg-surface-700 dark:text-surface-200 dark:hover:bg-surface-600 border border-surface-200 dark:border-surface-600;
+    @apply btn bg-surface-container text-on-surface-variant hover:bg-surface-container-high border border-outline-variant;
   }
   .btn-danger {
-    @apply btn bg-danger-500 text-white hover:bg-danger-600 focus:ring-danger-500 shadow-sm;
+    @apply btn bg-error text-on-error hover:opacity-90 shadow-sm;
   }
   .btn-sm {
     @apply px-3 py-1.5 text-xs rounded-lg;
@@ -98,30 +135,30 @@ body {
   .badge {
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
   }
-  .badge-green  { @apply badge bg-success-50 text-success-600 dark:bg-success-600/20 dark:text-success-500; }
-  .badge-yellow { @apply badge bg-warning-50 text-warning-600 dark:bg-warning-600/20 dark:text-warning-500; }
-  .badge-red    { @apply badge bg-danger-50  text-danger-600  dark:bg-danger-600/20  dark:text-danger-500; }
-  .badge-blue   { @apply badge bg-primary-50 text-primary-700 dark:bg-primary-600/20 dark:text-primary-400; }
-  .badge-gray   { @apply badge bg-surface-100 text-surface-600 dark:bg-surface-700 dark:text-surface-400; }
+  .badge-green  { @apply badge bg-secondary-container text-on-secondary-container; }
+  .badge-yellow { @apply badge bg-tertiary-container text-on-tertiary-container; }
+  .badge-red    { @apply badge bg-error-container  text-on-error-container; }
+  .badge-blue   { @apply badge bg-primary-container text-on-primary-container; }
+  .badge-gray   { @apply badge bg-surface-container text-on-surface-variant; }
 
   /* Table */
   .table-container {
-    @apply overflow-x-auto rounded-xl border border-surface-200 dark:border-surface-700;
+    @apply overflow-x-auto rounded-xl border border-outline-variant;
   }
   .table {
     @apply w-full text-sm;
   }
   .table thead {
-    @apply bg-surface-50 dark:bg-surface-900;
+    @apply bg-surface-container-lowest;
   }
   .table th {
-    @apply px-4 py-3 text-left text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wider border-b border-surface-200 dark:border-surface-700;
+    @apply px-4 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant;
   }
   .table td {
-    @apply px-4 py-3.5 text-surface-700 dark:text-surface-300 border-b border-surface-100 dark:border-surface-800;
+    @apply px-4 py-3.5 text-on-surface border-b border-outline-variant;
   }
   .table tbody tr {
-    @apply hover:bg-surface-50 dark:hover:bg-surface-800/60 transition-colors duration-100;
+    @apply hover:bg-surface transition-colors duration-100;
   }
   .table tbody tr:last-child td {
     @apply border-b-0;
@@ -142,19 +179,10 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    theme('colors.surface.200') 25%,
-    theme('colors.surface.100') 50%,
-    theme('colors.surface.200') 75%
+    theme('colors.surface-container-low') 25%,
+    theme('colors.surface-container') 50%,
+    theme('colors.surface-container-low') 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-}
-.dark .skeleton {
-  background: linear-gradient(
-    90deg,
-    theme('colors.surface.700') 25%,
-    theme('colors.surface.600') 50%,
-    theme('colors.surface.700') 75%
-  );
-  background-size: 200% 100%;
 }

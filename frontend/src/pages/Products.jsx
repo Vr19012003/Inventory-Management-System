@@ -8,9 +8,24 @@ import useAppStore from '../store/appStore';
 
 // ---- Stock badge helper ----
 function StockBadge({ qty }) {
-  if (qty === 0)  return <span className="badge-red">Out of Stock</span>;
-  if (qty < 10)   return <span className="badge-yellow">{qty} low</span>;
-  return <span className="badge-green">{qty}</span>;
+  if (qty === 0)  return (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/20 text-error font-label-md text-[11px]">
+      <span className="w-1.5 h-1.5 rounded-full bg-error"></span>
+      0 out of stock
+    </span>
+  );
+  if (qty < 10)   return (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/10 text-tertiary font-label-md text-[11px]">
+      <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+      {qty} low stock
+    </span>
+  );
+  return (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-md text-[11px]">
+      <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+      {qty} in stock
+    </span>
+  );
 }
 
 // ---- Product Form Modal ----
@@ -162,8 +177,22 @@ export default function Products() {
 
   const columns = [
     {
-      key: 'name', header: 'Name', sortable: true,
-      render: (r) => <span className="font-medium text-surface-900 dark:text-surface-100">{r.name}</span>,
+      key: 'name', header: 'Product Name', sortable: true,
+      render: (r) => (
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant flex-shrink-0">
+            {r.image_url ? (
+               <img src={r.image_url} alt={r.name} className="w-full h-full object-cover" />
+            ) : (
+               <span className="material-symbols-outlined text-on-surface-variant">inventory_2</span>
+            )}
+          </div>
+          <div>
+            <div className="font-headline-md text-[14px] text-on-surface">{r.name}</div>
+            {r.category && <div className="text-on-surface-variant font-body-sm">{r.category}</div>}
+          </div>
+        </div>
+      ),
     },
     {
       key: 'sku', header: 'SKU', sortable: true,
@@ -184,22 +213,24 @@ export default function Products() {
       render: (r) => new Date(r.created_at).toLocaleDateString(),
     },
     {
-      key: 'actions', header: 'Actions',
+      key: 'actions', header: '', // Empty header to right align
       render: (r) => (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             id={`edit-product-${r.id}`}
             onClick={() => setModal(r)}
-            className="btn-secondary btn-sm"
+            className="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all"
+            title="Edit"
           >
-            <Pencil className="w-3 h-3" /> Edit
+            <span className="material-symbols-outlined text-[20px]">edit</span>
           </button>
           <button
             id={`delete-product-${r.id}`}
             onClick={() => setDeleteTarget(r)}
-            className="btn-danger btn-sm"
+            className="p-2 hover:bg-error-container/20 rounded-full text-error transition-all"
+            title="Delete"
           >
-            <Trash2 className="w-3 h-3" />
+            <span className="material-symbols-outlined text-[20px]">delete</span>
           </button>
         </div>
       ),
@@ -207,10 +238,12 @@ export default function Products() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-50">Products</h1>
-        <p className="text-surface-500 dark:text-surface-400 text-sm mt-1">Manage your product catalog and inventory levels</p>
+    <div className="animate-fade-in pb-container-padding pt-2">
+      <div className="flex justify-between items-end mb-8">
+        <div>
+          <h2 className="font-display-sm text-display-sm text-on-surface tracking-tight">Products</h2>
+          <p className="text-on-surface-variant font-body-md mt-1">Manage your inventory catalog and stock levels.</p>
+        </div>
       </div>
 
       <DataTable

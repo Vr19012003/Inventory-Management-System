@@ -37,6 +37,8 @@ class Product(Base):
     sku = Column(String(100), nullable=False, index=True) # Removed unique=True since uniqueness might be per-user now, but let's keep it simple
     price = Column(Numeric(10, 2), nullable=False)
     quantity_in_stock = Column(Integer, nullable=False, default=0)
+    category = Column(String(100), nullable=True)
+    image_url = Column(String(500), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     user = relationship("User", back_populates="products")
@@ -51,6 +53,8 @@ class Customer(Base):
     full_name = Column(String(255), nullable=False)
     email = Column(String(255), nullable=False, index=True) # Removed unique=True globally
     phone = Column(String(50), nullable=True)
+    company_name = Column(String(255), nullable=True)
+    is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     user = relationship("User", back_populates="customers")
@@ -70,6 +74,14 @@ class Order(Base):
     user = relationship("User", back_populates="orders")
     customer = relationship("Customer", back_populates="orders")
     items = relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
+
+    @property
+    def customer_name(self) -> str | None:
+        return self.customer.full_name if self.customer else None
+
+    @property
+    def customer_email(self) -> str | None:
+        return self.customer.email if self.customer else None
 
 
 class OrderItem(Base):

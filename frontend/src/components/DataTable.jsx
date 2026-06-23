@@ -68,34 +68,34 @@ export default function DataTable({
   };
 
   return (
-    <div className="card overflow-hidden">
+    <div className="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 border-b border-surface-100 dark:border-surface-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 border-b border-outline-variant">
         <div>
           {title && (
-            <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{title}</h2>
+            <h2 className="font-headline-md text-headline-md text-on-surface">{title}</h2>
           )}
-          <p className="text-sm text-surface-500 dark:text-surface-400">
+          <p className="text-body-md text-on-surface-variant">
             {isLoading ? 'Loading…' : `${filtered.length} ${filtered.length === 1 ? 'record' : 'records'}`}
           </p>
         </div>
         <div className="flex items-center gap-3">
           {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
+          <div className="flex items-center bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 w-48 sm:w-64 focus-within:ring-2 focus-within:ring-primary transition-all">
+            <span className="material-symbols-outlined text-on-surface-variant mr-2 text-[20px]">search</span>
             <input
               id="table-search"
               type="text"
               value={search}
               onChange={handleSearch}
               placeholder={searchPlaceholder}
-              className="input pl-9 w-48 sm:w-64"
+              className="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant p-0"
             />
           </div>
           {/* Add button */}
           {onAdd && (
-            <button id="add-btn" onClick={onAdd} className="btn-primary whitespace-nowrap">
-              <Plus className="w-4 h-4" />
+            <button id="add-btn" onClick={onAdd} className="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md shadow-sm hover:bg-primary-container active:scale-95 transition-all">
+              <span className="material-symbols-outlined text-[18px]">add</span>
               {addLabel}
             </button>
           )}
@@ -103,20 +103,20 @@ export default function DataTable({
       </div>
 
       {/* Table */}
-      <div className="table-container rounded-none border-0">
-        <table className="table">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse">
           <thead>
-            <tr>
+            <tr className="bg-surface-container-low border-b border-outline-variant">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={col.sortable ? 'cursor-pointer select-none hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors' : ''}
+                  className={`px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider ${col.sortable ? 'cursor-pointer select-none hover:bg-surface-container transition-colors' : ''}`}
                   onClick={() => col.sortable && handleSort(col.key)}
                 >
                   <span className="flex items-center gap-1">
                     {col.header}
                     {col.sortable && sortKey === col.key && (
-                      <span className="text-primary-500">{sortDir === 'asc' ? '↑' : '↓'}</span>
+                      <span className="material-symbols-outlined text-primary text-[16px]">{sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward'}</span>
                     )}
                   </span>
                 </th>
@@ -139,11 +139,11 @@ export default function DataTable({
               </tr>
             </tbody>
           ) : (
-            <tbody>
+            <tbody className="divide-y divide-outline-variant/30">
               {paged.map((row, i) => (
-                <tr key={row.id ?? i}>
+                <tr key={row.id ?? i} className="hover:bg-surface-container-lowest transition-colors group">
                   {columns.map((col) => (
-                    <td key={col.key}>
+                    <td key={col.key} className="px-6 py-4 font-body-md text-on-surface">
                       {col.render ? col.render(row) : row[col.key] ?? '—'}
                     </td>
                   ))}
@@ -156,24 +156,24 @@ export default function DataTable({
 
       {/* Pagination */}
       {!isLoading && totalPages > 1 && (
-        <div className="flex items-center justify-between px-5 py-3 border-t border-surface-100 dark:border-surface-800">
-          <p className="text-xs text-surface-500 dark:text-surface-400">
+        <div className="px-6 py-4 border-t border-outline-variant flex items-center justify-between">
+          <span className="text-body-sm text-on-surface-variant">
             Page {page} of {totalPages} · {filtered.length} total
-          </p>
-          <div className="flex items-center gap-1">
+          </span>
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="btn-secondary btn-sm"
+              className="p-2 rounded-lg border border-outline-variant hover:bg-surface-container transition-all disabled:opacity-50"
             >
-              <ChevronLeft className="w-3 h-3" />
+              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
             </button>
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="btn-secondary btn-sm"
+              className="p-2 rounded-lg border border-outline-variant hover:bg-surface-container transition-all disabled:opacity-50"
             >
-              <ChevronRight className="w-3 h-3" />
+              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
             </button>
           </div>
         </div>

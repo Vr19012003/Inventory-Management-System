@@ -28,6 +28,8 @@ def create_product(
         sku=product.sku,
         price=product.price,
         quantity_in_stock=product.quantity_in_stock,
+        category=product.category,
+        image_url=product.image_url,
     )
     db.add(db_product)
     db.commit()

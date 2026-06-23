@@ -92,11 +92,9 @@ def get_customer_by_email(db: Session, email: str) -> Optional[models.Customer]:
 def create_customer(db: Session, customer: schemas.CustomerCreate) -> models.Customer:
     if get_customer_by_email(db, customer.email):
         raise HTTPException(status_code=409, detail=f"Customer with email '{customer.email}' already exists")
-    db_customer = models.Customer(
-        full_name=customer.full_name,
-        email=customer.email.lower(),
-        phone=customer.phone,
-    )
+    
+    db_customer = models.Customer(**customer.model_dump())
+    db_customer.email = db_customer.email.lower()
     db.add(db_customer)
     db.commit()
     db.refresh(db_customer)
@@ -244,10 +242,16 @@ def get_dashboard_summary(db: Session, user_id: int) -> schemas.DashboardSummary
     total_products = db.query(models.Product).filter(models.Product.user_id == user_id).count()
     total_customers = db.query(models.Customer).filter(models.Customer.user_id == user_id).count()
 
+    orders = db.query(models.Order).filter(models.Order.user_id == user_id).order_by(models.Order.created_at.desc()).all()
+    total_orders = len(orders)
+    total_revenue = sum((o.total_amount for o in orders if o.status == models.OrderStatus.confirmed), Decimal("0.00"))
+    recent_orders = orders[:5]
+
     return schemas.DashboardSummary(
         total_products=total_products,
         total_customers=total_customers,
-        total_orders=count_orders(db, user_id),
+        total_orders=total_orders,
+        total_revenue=total_revenue,
         low_stock_count=len(low_stock_items),
         low_stock_items=[
             schemas.LowStockItem(
@@ -258,5 +262,6 @@ def get_dashboard_summary(db: Session, user_id: int) -> schemas.DashboardSummary
             )
             for p in low_stock_items
         ],
+        recent_orders=recent_orders
     )
 

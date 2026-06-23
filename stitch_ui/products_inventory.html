@@ -1,0 +1,476 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StockFlow | Products</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "on-secondary-container": "#00714d",
+                        "on-background": "#0b1c30",
+                        "tertiary-container": "#885500",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#ffd4a4",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "outline": "#777587",
+                        "surface-container-highest": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#684000",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#6ffbbe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#dad7ff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary": "#ffffff",
+                        "primary": "#3525cd",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed": "#2a1700",
+                        "outline-variant": "#c7c4d8",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006c49"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "container-padding": "32px",
+                        "gutter": "24px",
+                        "stack-lg": "24px",
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface dark:bg-inverse-surface shadow-sm flex flex-col py-base z-50">
+<div class="px-6 py-8">
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim">StockFlow</h1>
+<p class="text-on-surface-variant font-body-sm">Inventory Management</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<!-- Products - Active -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-high dark:bg-surface-variant text-primary dark:text-primary-fixed-dim border-l-4 border-primary group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md">Products</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Customers</span>
+</a>
+<!-- Orders -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md">Orders</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-6 border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-lg font-label-md active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>New Order</span>
+</button>
+<div class="mt-6 flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male manager in a clean, modern warehouse office environment. He is wearing a crisp white button-down shirt and has a friendly, authoritative expression. The background shows soft-focus industrial shelving and warm, cinematic interior lighting that emphasizes a high-end SaaS professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVRoFNI6SF-_MrXjR8IkhEmBWk7H6Kdjxk8D_A88S5MrsK8DM5GZaCr-gnoKvRSMd7mXLj9veQ9zrEsZNT32BeH84Z8NejNlgcPZ3tTypWM-n90YKt9zpfNrz36iVtoN6_IkrSkYZsu0C3BwujBEgnQHtBf3bJgbzRQJcAnHqlASFQ1kOx_7N3f3LFI-6ZBISEw8sC8WAdy3NYlqyR7kPiiomtwnSal_afYYNbEkNGnIUSqQyQ1-UeARuYP-obGK_5i08FCFGs-Ctx">
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Alex Chen</span>
+<span class="text-[11px] text-on-surface-variant">Administrator</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[260px] relative">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-background/80 dark:bg-background/80 backdrop-blur-md z-40">
+<div class="flex justify-between items-center px-container-padding h-full">
+<!-- Search on Left -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 w-96 focus-within:ring-2 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Search products, SKUs, or categories..." type="text">
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-low rounded-full p-2 text-on-surface-variant focus:ring-2 focus:ring-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-low rounded-full p-2 text-on-surface-variant focus:ring-2 focus:ring-primary transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-low rounded-full p-2 text-on-surface-variant focus:ring-2 focus:ring-primary transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<div class="pt-24 pb-12 px-container-padding">
+<!-- Page Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-sm text-display-sm text-on-surface tracking-tight">Products</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Manage your inventory catalog and stock levels.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md shadow-lg shadow-primary/20 hover:bg-primary-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add Product</span>
+</button>
+</div>
+<!-- Filter Chips & Quick Stats -->
+<div class="flex flex-wrap items-center justify-between gap-gutter mb-6">
+<div class="flex items-center gap-3">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md transition-all">All</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">In Stock</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Low Stock</button>
+<button class="px-5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Out of Stock</button>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-label-md">Sort by:</span>
+<select class="bg-transparent border-none font-label-md text-on-surface focus:ring-0 cursor-pointer">
+<option>Last Updated</option>
+<option>Price: High to Low</option>
+<option>Price: Low to High</option>
+<option>Alphabetical</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Product Name</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">SKU</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-right">Price</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Quantity</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Product Row 1: Healthy -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-resolution, top-down product photography of a premium minimalist mechanical keyboard. Soft, diffused professional studio lighting highlights the matte textures and sharp edges. The aesthetic is clean and high-tech, fitting a modern office hardware catalog. Light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJZ_-sLS2rGdwi5jV2jbSkUM740w9lkBWmky48S4NBbRRvZ2REDpqTo5-XY5KWqjcBCs5B2RvoTbfNob97HN4TZmljLtAj-tgEoRdDVPa_ijmFngsJ4Tgqhh9IpFfbeJ6h26XE8pComfsRPsTva9oybZ6c5vDjWXLkZ7Qj4V_88aHFZKg5WI9RBePgLdPS7OPkiWKP6f_D_zxcc1hmh6mAZ3cjVSEpD_2fJUQhgs-7IBz7zLlDux4j5X4TbLqc40qRSRj87-mpQhoS">
+</div>
+<div>
+<div class="font-headline-md text-[14px] text-on-surface">Precision Mechanical Keyboard</div>
+<div class="text-on-surface-variant font-body-sm">Electronics / Hardware</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">KB-MCH-992</td>
+<td class="px-6 py-4 font-body-md text-on-surface text-right">$189.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    422 in stock
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 2: Low Stock -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Studio shot of a sleek, ergonomic designer mouse in charcoal black. The lighting is moody and sophisticated, showcasing the subtle curves and high-end finish. The composition is minimalist and artistic, following the visual language of professional SaaS inventory tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgm03_WGTE2PbqAvw4y-97QkYW7BMf3Iv324l2OPl9DORqZiQrfeYcK2VVFiqXYVvaHrimzdDg92Cq1L4VAG_BFHMdAp4I1NMq5uA3On3IPLbK_4Z9kzBvDdR4WypcZPZZGE2t-X4wziHMhmkCdpT6dfGQ6swUxdWZ8v7uBpd1zRvkZSsW2TBcELEbrUl5IK0XzE8wmPcMgHWqcSE-xbbba6dny0equHg3C-Gnoksv8lxA2o0NFaNkmXbJ6zMcwSEw6LOcmfAR69ve">
+</div>
+<div>
+<div class="font-headline-md text-[14px] text-on-surface">ErgoFlow Wireless Mouse</div>
+<div class="text-on-surface-variant font-body-sm">Electronics / Accessories</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">MS-WRL-404</td>
+<td class="px-6 py-4 font-body-md text-on-surface text-right">$75.50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/10 text-tertiary font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                    12 low stock
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 3: Out of Stock -->
+<tr class="hover:bg-surface-container-lowest transition-colors group bg-surface-container-lowest/30">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A premium 4K computer monitor with an ultra-thin bezel displayed on a minimalist wooden desk. The screen shows a vibrant, abstract color gradient. The lighting is soft morning natural light, creating an inviting yet professional tech-oriented vibe. High-end modern hardware aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR1x1tYFaBl34HfaZJW3qNIchRpxNYeU_uNCZBQI0CiztJHLft6x-RGGGC5auh7SgA_w1df-tP7mXOvGpZLNhsQvT4x0Xz_6FEvqUK35sik8VOdxOKXJmeCYDFbgF-3mKjd8wuhhNd-qHg812JYcAMSSJx6cw_xWPWdbDxd2FsO5lYhsmInuydf_ChHzhl8EIpPKq1gRsIyjpm4ojNIcdhoBsq4VCk7V5YpEDA8nBTZvdYoMXo9LP0ZhckycmOAoaBk9GzwHPSOgC0">
+</div>
+<div>
+<div class="font-headline-md text-[14px] text-on-surface">UltraSharp 27" 4K Monitor</div>
+<div class="text-on-surface-variant font-body-sm">Electronics / Displays</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">MN-27U-K55</td>
+<td class="px-6 py-4 font-body-md text-on-surface text-right">$599.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/20 text-error font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    0 out of stock
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 4: Healthy -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A collection of professional-grade aluminum laptop stands, neatly arranged in a minimalist tech storage unit. The stands have a matte silver finish that catches the soft ambient office lighting. The image conveys a sense of high-volume inventory and organized stock management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsZ-leadoJWGRBW-Rz0KxYMc-yeZ503nGX6mz_wVMZSG2661oJY_yb-OkCBrR8fSPI2Z-2nnf43dOFBUjSzIGOWJGzDmA1EWZdFlTUK2o-eC5QBcWX5DLuVH3b7AkEDsVWMnyoYmQKe6SMAnh9GFB_upEKIz6znpV48jCZvbvpwEkJxMriFXJBfa2W7iozHSz_CrNRe8elkbDBKX4VnYMikEI-MQf4XnwbIHVKQy8cozexk35Bu8d6oS7Fd0iskSNJBJSr5ULaCrbv">
+</div>
+<div>
+<div class="font-headline-md text-[14px] text-on-surface">Apex Laptop Stand</div>
+<div class="text-on-surface-variant font-body-sm">Accessories / Ergonomics</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">AC-LS-800</td>
+<td class="px-6 py-4 font-body-md text-on-surface text-right">$45.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    1,208 in stock
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Product Row 5: Low Stock -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close up of a high-speed Thunderbolt 4 cable with premium braided shielding and polished alloy connectors. The cable is coiled neatly on a light gray surface, with high-end photographic lighting emphasizing the quality of the materials and precision manufacturing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8HPKFKoVmiV-QCuE_rmWOcitLNNFaKPszH02I6nvZpzjrGu1u4Kjiz-sIh9hsX0wX9ymz51Onx4i5O0ZsC33Tw-ycO8pxxg2Yjfv3S_gwmXrCf12aBG3OqJZfkNG-GQLudeuEfjCHyYOzLCpPFFot0NVYQItenAmAXijKKJBNDX6_rYd7-y-lCd-_NPN1GNgGQ1PRGsYZXAfx4KYazsQpGf1e2D-rX99r6D9_ie9_sYOXP98AExpRuyCdrpELi0PQ2zH8XI5xDI_u">
+</div>
+<div>
+<div class="font-headline-md text-[14px] text-on-surface">ProLink TB4 Cable (2m)</div>
+<div class="text-on-surface-variant font-body-sm">Cables / Data</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">CB-TB4-2M</td>
+<td class="px-6 py-4 font-body-md text-on-surface text-right">$49.99</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/10 text-tertiary font-label-md text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                    5 low stock
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">Showing 1 to 5 of 42 products</span>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-container transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-md flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md flex items-center justify-center">3</button>
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Style Inventory Grid (Asymmetric Insight) -->
+<div class="mt-12 grid grid-cols-12 gap-gutter">
+<div class="col-span-8 bg-surface rounded-xl p-8 border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Inventory Health Summary</h3>
+<p class="text-on-surface-variant font-body-md mb-8">Stock levels across your top 5 categories are performing 12% better than last month.</p>
+<div class="flex items-end gap-8 h-48">
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/20 rounded-t-lg w-full" style="height: 60%"></div>
+<span class="font-label-md text-on-surface-variant">Electronics</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/40 rounded-t-lg w-full" style="height: 85%"></div>
+<span class="font-label-md text-on-surface-variant">Hardware</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary rounded-t-lg w-full" style="height: 45%"></div>
+<span class="font-label-md text-on-surface-variant">Accessories</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/60 rounded-t-lg w-full" style="height: 95%"></div>
+<span class="font-label-md text-on-surface-variant">Furniture</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/30 rounded-t-lg w-full" style="height: 70%"></div>
+<span class="font-label-md text-on-surface-variant">Mobile</span>
+</div>
+</div>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<div class="col-span-4 bg-inverse-surface text-on-primary-container rounded-xl p-8 border border-outline-variant shadow-lg flex flex-col justify-between">
+<div>
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full font-label-md text-[11px] mb-4 inline-block">ACTION REQUIRED</span>
+<h3 class="font-headline-md text-headline-md text-surface-container-lowest mb-2">Warehouse Overflow</h3>
+<p class="text-surface-variant font-body-md opacity-80">Section B4 in the Main Distribution Center is at 98% capacity. Consider re-routing upcoming shipments.</p>
+</div>
+<button class="w-full bg-surface-container-lowest text-inverse-surface py-3 rounded-lg font-label-md hover:bg-surface-container-highest transition-all">
+                        View Warehouse Map
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction: Search input focus animation
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.closest('div');
+
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('w-[500px]');
+            searchContainer.classList.remove('w-96');
+        });
+
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.add('w-96');
+            searchContainer.classList.remove('w-[500px]');
+        });
+
+        // Simulating row hover interaction for better focus
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'all 0.2s ease-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0px)';
+            });
+        });
+    </script>
+</body></html>

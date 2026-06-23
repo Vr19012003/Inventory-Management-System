@@ -19,12 +19,7 @@ import useAppStore from './store/appStore';
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const theme = useAppStore((s) => s.theme);
 
-  // Apply initial theme on mount
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
 
   return (
     <BrowserRouter>

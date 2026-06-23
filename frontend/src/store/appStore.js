@@ -3,13 +3,7 @@ import { getDashboardSummary } from '../api/dashboardApi';
 
 const useAppStore = create((set, get) => ({
   // ─── Theme ────────────────────────────────────────────────────────────────
-  theme: localStorage.getItem('theme') || 'light',
-  toggleTheme: () => {
-    const next = get().theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('theme', next);
-    document.documentElement.classList.toggle('dark', next === 'dark');
-    set({ theme: next });
-  },
+  theme: 'light',
 
   // ─── Auth ─────────────────────────────────────────────────────────────────
   token: localStorage.getItem('auth_token') || null,

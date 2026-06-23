@@ -1,0 +1,396 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Customers | StockFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#cbdbf5",
+                    "inverse-surface": "#213145",
+                    "on-secondary-container": "#00714d",
+                    "on-background": "#0b1c30",
+                    "tertiary-container": "#885500",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary-container": "#ffd4a4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "outline": "#777587",
+                    "surface-container-highest": "#d3e4fe",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary": "#684000",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#dad7ff",
+                    "surface-tint": "#4d44e3",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#0f0069",
+                    "on-secondary-fixed": "#002113",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary": "#ffffff",
+                    "primary": "#3525cd",
+                    "primary-container": "#4f46e5",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-fixed": "#2a1700",
+                    "outline-variant": "#c7c4d8",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006c49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "stack-lg": "24px",
+                    "sidebar-width": "260px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .slide-over {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        .slide-over.active {
+            transform: translateX(0);
+        }
+        .overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Sidebar (Shared Component SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface dark:bg-inverse-surface shadow-sm z-30 flex flex-col py-base">
+<div class="px-container-padding py-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim tracking-tight">StockFlow</h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm opacity-70">Inventory Management</p>
+</div>
+<nav class="flex-1 mt-stack-lg px-3">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- Products Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">inventory_2</span>
+<span class="font-body-md text-body-md">Products</span>
+</a>
+<!-- Customers Tab (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-high dark:bg-surface-variant text-primary dark:text-primary-fixed-dim border-l-4 border-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md text-body-md font-bold">Customers</span>
+</a>
+<!-- Orders Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">receipt_long</span>
+<span class="font-body-md text-body-md">Orders</span>
+</a>
+</nav>
+<div class="px-container-padding pb-stack-lg mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-body-md text-body-md shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Order
+            </button>
+</div>
+</aside>
+<!-- Top Navigation Bar (Shared Component TopNavBar) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-background/80 dark:bg-background/80 backdrop-blur-md z-20 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-gutter flex-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Customers</h2>
+<div class="relative w-full max-w-md ml-stack-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search customers by name, email..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined hover:bg-surface-container dark:hover:bg-surface-container-low rounded-full p-2 text-on-surface-variant transition-colors focus:ring-2 focus:ring-primary">notifications</button>
+<button class="material-symbols-outlined hover:bg-surface-container dark:hover:bg-surface-container-low rounded-full p-2 text-on-surface-variant transition-colors focus:ring-2 focus:ring-primary">settings</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a business user, high-quality lighting, minimal clean corporate style, soft background, modern SaaS profile aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp7cEO4USxD1aA2UCNI5k2fZrz51EsfMhLIjy2yfWEpC2aXg5N5gAhFSRpy1-qnPPoyoVVdz7fg5ROmU5qHg0yYddqRqghR4NZFf-VbvJrBjWngPYrM_sZcWtP5M8U_yogCv5vCjuEqPUoWai4GMKV4plAKF4wm51cu5Y86cxc6CAaTPdEroKKn4JxF2u8QwagQ1AYoq4n9RRDHs8ymH2NfISAh2WFE1vm_YsFUczfinejsIla7CJYAIzDI6Nh2tUPFM5_Cdd_Gz2k">
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[260px] pt-24 px-container-padding pb-container-padding">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h3 class="text-on-surface font-headline-lg text-headline-lg">Customer Directory</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Manage your clients and their contact information.</p>
+</div>
+<button class="bg-primary text-on-primary font-body-md text-body-md px-6 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2" onclick="toggleSidePanel(true)">
+<span class="material-symbols-outlined">person_add</span>
+                Add Customer
+            </button>
+</div>
+<!-- Bento Layout / Table Container -->
+<div class="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-outline-variant/20">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Full Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Email Address</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Phone Number</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-label-md">JD</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">jane.doe@example.com</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">+1 (555) 012-3456</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container text-label-md font-semibold">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-variant rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a male professional, clean-cut, neutral expression, soft natural window light, minimalist background, StockFlow admin interface aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCyUDuRYzH1PayQXXAr8mrLhJAUonPQgLkLK-WG0C3tw_4o8UjIdgBfpbxTAOFqPfvb5D2hpTWuvYhZVpkPY-8xquSSrpTQ615midqnBtrAwmx_ef-zCx3DjxIp7rUg80cPFHRHXJ1ZgxHHkmzlHyoHx1OZCOkOA1VF0wEjROMv-q3C9TJCDI54nMAJyRUJxmRk6uNaihEhhCGaKovFTdNbRfvhSoRQzk-1r5ZfADxbpbxboqGMEC1b0tZNM-wvf8v9GGf6fhkbKAs">
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Marcus Sterling</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">m.sterling@logistics.net</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">+44 20 7946 0958</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container text-label-md font-semibold">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-variant rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center font-bold text-label-md">AL</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Alice Linden</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">alice.linden@retailhub.com</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">+1 (555) 987-6543</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-outline-variant/20 text-on-surface-variant text-label-md font-semibold">Inactive</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-variant rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-label-md">RK</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Robert Kincaid</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">robert.k@kincaidcorp.io</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">+1 (555) 123-9876</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container text-label-md font-semibold">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-variant rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination-like footer -->
+<div class="px-6 py-4 border-t border-outline-variant/10 flex justify-between items-center bg-surface-container-lowest">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Showing 4 of 42 customers</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-body-sm font-body-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 text-body-sm font-body-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Atmospheric Card Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-stack-lg">
+<div class="bg-primary/5 p-6 rounded-2xl border border-primary/10 flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary text-[32px] mb-4">analytics</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">High Growth</h4>
+<p class="text-body-md text-on-surface-variant mt-1">Customer base grew by 12% this month.</p>
+</div>
+</div>
+<div class="bg-secondary-container/10 p-6 rounded-2xl border border-secondary-container/20 flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-4">verified_user</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-secondary">Verified</h4>
+<p class="text-body-md text-on-surface-variant mt-1">98% of customers have verified accounts.</p>
+</div>
+</div>
+<div class="relative overflow-hidden p-6 rounded-2xl border border-outline-variant/30 flex flex-col justify-between min-h-[160px]">
+
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface">Data Precision</h4>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time syncing enabled for all endpoints.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Slide-over Panel: Add Customer -->
+<div class="overlay fixed inset-0 bg-on-background/40 backdrop-blur-sm z-40" id="overlay" onclick="toggleSidePanel(false)"></div>
+<div class="slide-over fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col" id="sidePanel">
+<!-- Panel Header -->
+<div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-lowest">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Add New Customer</h2>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant" onclick="toggleSidePanel(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Panel Form -->
+<div class="flex-1 overflow-y-auto px-8 py-8 space-y-6">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Full Name</label>
+<input class="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none" placeholder="e.g. Jonathan Smith" type="text">
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Email Address</label>
+<input class="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none" placeholder="jonathan@company.com" type="email">
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Phone Number</label>
+<input class="w-full rounded-xl border border-outline-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 px-4 py-3 text-body-md transition-all outline-none" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+<div class="p-6 bg-surface-container-low rounded-2xl border border-outline-variant/30 flex items-start gap-4 mt-8">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                    Once added, the customer will receive a welcome invitation email to set up their portal access.
+                </p>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="px-8 py-6 border-t border-outline-variant/20 flex gap-4 bg-surface-container-lowest">
+<button class="flex-1 px-6 py-3 border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container transition-all" onclick="toggleSidePanel(false)">Cancel</button>
+<button class="flex-1 px-6 py-3 bg-primary text-on-primary rounded-xl font-body-md text-body-md shadow-md hover:brightness-110 active:scale-95 transition-all" onclick="handleSave()">Save Customer</button>
+</div>
+</div>
+<script>
+        function toggleSidePanel(isOpen) {
+            const panel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('overlay');
+            
+            if (isOpen) {
+                panel.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function handleSave() {
+            // Simulated save action
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                toggleSidePanel(false);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1000);
+        }
+
+        // Add some micro-interactions to inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

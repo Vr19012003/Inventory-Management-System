@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StockFlow | Master Your Inventory Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4a7c59",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#cfe8d5",
+                        "on-primary-container": "#00210b",
+                        "secondary": "#52634f",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#d5e8cf",
+                        "on-secondary-container": "#111f0f",
+                        "tertiary": "#38656a",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#bcebf0",
+                        "on-tertiary-container": "#002022",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "background": "#fdf9f3",
+                        "on-background": "#1a1c19",
+                        "surface": "#fdf9f3",
+                        "on-surface": "#1a1c19",
+                        "surface-variant": "#dee5d8",
+                        "on-surface-variant": "#42493f",
+                        "outline": "#72796f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f7f4ed",
+                        "surface-container": "#f1eee7",
+                        "surface-container-high": "#ebe8e1",
+                        "surface-container-highest": "#e5e2db",
+                        "inverse-surface": "#2f312d",
+                        "inverse-on-surface": "#f1f1eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "base": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "sidebar-width": "260px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-sm": ["Nunito Sans"],
+                        "body-sm": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"],
+                        "headline-md": ["Nunito Sans"],
+                        "label-md": ["Nunito Sans"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-lg": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 124, 89, 0.1);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(74, 124, 89, 0.08), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(74, 124, 89, 0.05), transparent 45%);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="w-full top-0 sticky z-50 bg-surface/80 backdrop-blur-md border-b border-surface-variant">
+<div class="flex justify-between items-center px-container-padding h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-display-sm" data-icon="inventory_2">inventory_2</span>
+<span class="font-display-sm text-display-sm font-bold text-on-surface">StockFlow</span>
+</div>
+<nav class="hidden md:flex gap-stack-lg items-center">
+<a class="text-primary font-bold border-b-2 border-primary font-label-md text-label-md transition-all duration-200" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Company</a>
+<button class="ml-stack-md px-stack-lg py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:shadow-lg active:scale-95 transition-all">Sign In</button>
+</nav>
+<button class="md:hidden material-symbols-outlined text-on-surface-variant" data-icon="menu">menu</button>
+</div>
+</header>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative overflow-hidden hero-gradient pt-24 pb-32">
+<div class="max-w-7xl mx-auto px-container-padding relative z-10">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2 text-center lg:text-left">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-container rounded-full text-on-primary-container font-label-md text-label-md mb-stack-lg border border-primary/10">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                        Trusted by 500+ global teams
+                    </div>
+<h1 class="font-display-sm text-5xl lg:text-7xl font-black text-on-background leading-tight mb-stack-md">
+                        Master Your <span class="text-primary">Inventory</span> Flow
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0 mb-stack-lg leading-relaxed">
+                        Streamline warehouse operations, track orders in real-time, and grow your business with StockFlow's enterprise-grade precision tools.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-headline-md text-headline-md shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                            Get Started Free
+                        </button>
+<button class="px-8 py-4 bg-surface-container-lowest text-on-surface border border-outline/30 rounded-lg font-headline-md text-headline-md hover:bg-surface-container transition-all">
+                            Watch Demo
+                        </button>
+</div>
+</div>
+<div class="lg:w-1/2 w-full relative">
+<div class="glass-card rounded-lg overflow-hidden shadow-2xl transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+<img class="w-full h-auto object-cover border-b border-surface-variant" data-alt="A clean, high-fidelity SaaS dashboard showing real-time inventory metrics, order flow charts, and warehouse maps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXuyvLXlC5qM77r4Gj7TlIo0E9FxXGLUwTIMSs76WCf6QF6yt0tFeEjij7yZGd3ufVUhLts4iQs1toZtbU7fQfxw6tg7_APwSbO-13MpKGLtgjovv2s3tpDDciCGKZqhHcD3A9-2ojIZ6XlIt3bXB9a_HeQ_ld8nIEJtbJsvybXDHyTwrwT9iAANAFyDx1fyreQQ5-N1WKKM_3ZOXboSDUYeHQWv22tguZMzmrc7CV859RR_Ya_6Sz8mChyQFl7Xv70f0SVM5k_MAz"/>
+<div class="p-6 bg-surface-container-low flex justify-between items-center">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container text-xs">A</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-tertiary-container flex items-center justify-center font-bold text-on-tertiary-container text-xs">B</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-xs">C</div>
+</div>
+<div class="text-on-surface-variant font-label-md text-label-md italic">Active warehouse monitors: 1,402</div>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof Section -->
+<section class="py-12 border-y border-surface-variant/30 bg-surface">
+<div class="max-w-7xl mx-auto px-container-padding text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-stack-md">Trusted by 500+ warehouse teams worldwide</p>
+<div class="flex flex-wrap justify-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined" data-icon="rocket">rocket</span> <span class="font-bold">FASTSHIP</span></div>
+<div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span> <span class="font-bold">GLOBEX</span></div>
+<div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined" data-icon="factory">factory</span> <span class="font-bold">COREIND</span></div>
+<div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span> <span class="font-bold">RETAILMAX</span></div>
+<div class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined" data-icon="warehouse">warehouse</span> <span class="font-bold">DEPOTFLOW</span></div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-24 bg-surface-container-low/50">
+<div class="max-w-7xl mx-auto px-container-padding">
+<div class="text-center mb-16">
+<h2 class="font-display-sm text-display-sm text-4xl font-black mb-stack-sm text-on-surface">Everything you need to scale</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Powerful tools designed for organic growth and administrative precision.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Feature 1 -->
+<div class="group p-stack-lg bg-surface rounded-lg border border-surface-variant shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center text-primary mb-stack-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="query_stats">query_stats</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-stack-sm text-on-surface">Real-time Tracking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Monitor every SKU across multiple locations with millisecond precision. Get instant updates on stock movements and low-level alerts.
+                    </p>
+</div>
+<!-- Feature 2 -->
+<div class="group p-stack-lg bg-surface rounded-lg border border-surface-variant shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center text-primary mb-stack-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="rule_settings">rule_settings</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-stack-sm text-on-surface">Order Automation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Eliminate manual entry with smart triggers. Automatically route orders to the nearest warehouse and sync stock levels across all channels.
+                    </p>
+</div>
+<!-- Feature 3 -->
+<div class="group p-stack-lg bg-surface rounded-lg border border-surface-variant shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center text-primary mb-stack-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="group_work">group_work</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-stack-sm text-on-surface">Customer Insights</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Turn your order history into actionable growth strategies. Understand buying patterns and optimize your stock for maximum ROI.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Layout CTA -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-container-padding">
+<div class="bg-inverse-surface rounded-lg overflow-hidden flex flex-col md:flex-row">
+<div class="md:w-1/2 p-stack-lg md:p-16 flex flex-col justify-center">
+<h2 class="font-display-sm text-4xl lg:text-5xl text-inverse-on-surface mb-stack-md">Ready to optimize your stock?</h2>
+<p class="font-body-lg text-body-lg text-surface-variant/80 mb-stack-lg">
+                        Join over 5,000 operations managers who have reduced inventory waste by 35% in their first 90 days. No credit card required.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-headline-md text-headline-md hover:bg-primary/90 transition-all active:scale-95 shadow-lg shadow-black/20">
+                            Start Your Free Trial
+                        </button>
+<button class="px-8 py-4 bg-transparent text-inverse-on-surface border border-surface-variant/50 rounded-lg font-headline-md text-headline-md hover:bg-white/10 transition-all">
+                            Talk to Sales
+                        </button>
+</div>
+</div>
+<div class="md:w-1/2 min-h-[400px] bg-primary relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq6VNkwyICKa1Iv7wrac87TLTrKfHJjSxjOuJ07_Epl416fNyfT1zu6Egj7uKPT-ZclVvthZI8Y3wQ0jSyRH5WNSN29mTqQxbFZG-CSPtrdKW4AOy6dZyPPxHnDt4O2PH4cYq7n1419ES3rvxBFodJvAfR3cluDN5Zy7xC8waZRQe_7-OEURbrc_FlA8ysIx8UTvvSwhK1mQvvB02IthwltfgbreUT-a5roqQ_7HY7ppQkiwIBdwlMwo7goalD_CnbqB9JRvb6CYXr')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-inverse-surface via-inverse-surface/40 to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-start px-container-padding py-16 w-full max-w-7xl mx-auto gap-stack-lg">
+<div class="flex flex-col gap-base">
+<div class="flex items-center gap-2 mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="inventory_2">inventory_2</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">StockFlow</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs leading-relaxed">
+                Building the future of inventory intelligence. Accurate tracking, automated operations, and scalable growth.
+            </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-lg w-full md:w-auto">
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold mb-2">Product</span>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Integrations</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Enterprise</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold mb-2">Support</span>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">API Docs</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Status</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold mb-2">Legal</span>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold mb-2">Connect</span>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-container-padding py-8 border-t border-surface-variant/30 text-center md:text-left">
+<span class="font-body-sm text-body-sm text-on-surface-variant opacity-80">© 2024 StockFlow Systems Inc. All rights reserved.</span>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    });
+</script>
+</body></html>

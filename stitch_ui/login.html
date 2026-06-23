@@ -1,0 +1,218 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StockFlow - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#0b1c30",
+                      "on-primary-fixed": "#0f0069",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "background": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c7c4d8",
+                      "secondary": "#006c49",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#ffd4a4",
+                      "on-surface-variant": "#464555",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#6ffbbe",
+                      "primary-fixed": "#e2dfff",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary-container": "#dad7ff",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#885500",
+                      "surface-container": "#e5eeff",
+                      "surface-container-highest": "#d3e4fe",
+                      "primary": "#3525cd",
+                      "primary-container": "#4f46e5",
+                      "inverse-surface": "#213145",
+                      "tertiary": "#684000",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-secondary-container": "#00714d",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#eff4ff",
+                      "on-background": "#0b1c30",
+                      "surface-tint": "#4d44e3",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#4edea3",
+                      "secondary-container": "#6cf8bb",
+                      "outline": "#777587",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary-fixed": "#ffddb8",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-md": "16px",
+                      "base": "4px",
+                      "stack-lg": "24px",
+                      "sidebar-width": "260px",
+                      "container-padding": "32px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "display-sm": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen items-center justify-center p-gutter">
+<!-- Brand Header -->
+<header class="flex flex-col items-center mb-stack-lg animate-in fade-in slide-in-from-top-4 duration-700">
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[40px]" data-icon="inventory_2">inventory_2</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">StockFlow</h1>
+</div>
+</header>
+<!-- Login Card -->
+<main class="w-full max-w-[400px] bg-surface-container-lowest rounded-xl p-stack-lg form-container border border-outline-variant/30 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+<div class="text-center mb-stack-lg">
+<h2 class="font-display-sm text-display-sm text-on-surface mb-base">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Log in to your account</p>
+</div>
+<form class="space-y-stack-md" id="loginForm" onsubmit="return false;">
+<!-- Email Address -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="email">Email Address</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-stack-md py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-200" id="email" name="email" placeholder="name@company.com" required="" type="email">
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-stack-md py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button class="absolute right-stack-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility" id="passIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-stack-md rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200 mt-stack-md flex items-center justify-center gap-stack-sm" type="submit">
+                Log In
+                <span class="material-symbols-outlined text-[20px]" data-icon="login">login</span>
+</button>
+</form>
+<!-- Alternative Auth -->
+<div class="mt-stack-lg">
+<div class="relative flex items-center mb-stack-lg">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-md text-label-md text-on-surface-variant bg-surface-container-lowest px-2">OR CONTINUE WITH</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm">
+<button class="flex items-center justify-center gap-base border border-outline-variant rounded-lg py-2 hover:bg-surface-container transition-colors duration-200 active:scale-95">
+<img alt="Google" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeJp5b6jv_PAZ9hL6n-Ql4bnGTa0Y4y09C9STzmjmGGBEKv6kqkPNptGnU9TtREIbaZEv90_y8ySrN0jaDs9Q9p3QuEyJPCPD2WubAHwayuqYbapleajcSs_zReuZsyXAGWSZw4gR7lFiYCKrDnQl5zIV82a9Pg1gFFr-3-eba2lWr5zbSEQ7hsvEabI120daxbhLEc1tsDV1F3VJhRQIitftAnnlPxXENr1ZJukmdu7bv8LYiWhZ3LXrQQFaZY0P-bg8_l2WGjYP3">
+<span class="font-label-md text-label-md text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-base border border-outline-variant rounded-lg py-2 hover:bg-surface-container transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md text-on-surface">SSO</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Link -->
+<footer class="mt-stack-lg animate-in fade-in slide-in-from-bottom-2 duration-700 delay-300">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Don't have an account? 
+            <a class="text-primary font-semibold hover:underline" href="#">Sign up</a>
+</p>
+</footer>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const passIcon = document.getElementById('passIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                passIcon.textContent = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                passIcon.textContent = 'visibility';
+            }
+        }
+
+        // Simple button interaction feedback
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', (e) => {
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Authenticating...';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                alert('In a real app, this would perform authentication.');
+            }, 1500);
+        });
+    </script>
+</body></html>

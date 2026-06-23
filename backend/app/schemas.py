@@ -59,6 +59,8 @@ class ProductCreate(BaseModel):
     sku: str
     price: Decimal
     quantity_in_stock: int = 0
+    category: Optional[str] = None
+    image_url: Optional[str] = None
 
     @field_validator("price")
     @classmethod
@@ -87,6 +89,8 @@ class ProductUpdate(BaseModel):
     sku: Optional[str] = None
     price: Optional[Decimal] = None
     quantity_in_stock: Optional[int] = None
+    category: Optional[str] = None
+    image_url: Optional[str] = None
 
     @field_validator("price")
     @classmethod
@@ -109,6 +113,8 @@ class ProductResponse(BaseModel):
     sku: str
     price: Decimal
     quantity_in_stock: int
+    category: Optional[str] = None
+    image_url: Optional[str] = None
     created_at: datetime
 
     model_config = {"from_attributes": True}
@@ -122,6 +128,8 @@ class CustomerCreate(BaseModel):
     full_name: str
     email: EmailStr
     phone: Optional[str] = None
+    company_name: Optional[str] = None
+    is_active: bool = True
 
     @field_validator("full_name")
     @classmethod
@@ -136,6 +144,8 @@ class CustomerResponse(BaseModel):
     full_name: str
     email: str
     phone: Optional[str]
+    company_name: Optional[str] = None
+    is_active: bool
     created_at: datetime
 
     model_config = {"from_attributes": True}
@@ -214,5 +224,7 @@ class DashboardSummary(BaseModel):
     total_products: int
     total_customers: int
     total_orders: int
+    total_revenue: Decimal
     low_stock_count: int
     low_stock_items: List[LowStockItem]
+    recent_orders: List[OrderResponse]

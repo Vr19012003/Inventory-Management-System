@@ -54,113 +54,181 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 dark:bg-surface-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 mb-8 hover:opacity-80 transition-opacity">
-          <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center text-white shadow-lg shadow-primary-600/20">
-            <Package className="w-6 h-6" />
-          </div>
-          <span className="font-bold text-2xl tracking-tight text-surface-900 dark:text-white">EtharaOS</span>
-        </Link>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-surface-900 dark:text-white">
-          Create your account
-        </h2>
-        <p className="mt-2 text-center text-sm text-surface-600 dark:text-surface-400">
-          Already have an account?{' '}
-          <Link to="/login" className="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300">
-            Sign in instead
-          </Link>
-        </p>
+    <div className="flex items-center justify-center min-h-screen p-gutter relative overflow-hidden bg-background">
+      {/* Atmospheric Background Element */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+        <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary-container rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-secondary-container rounded-full blur-[120px]"></div>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-surface-900 py-8 px-4 shadow sm:rounded-2xl sm:px-10 border border-surface-200 dark:border-surface-800">
-          <form className="space-y-5" onSubmit={handleSubmit}>
+      {/* Main Content Canvas */}
+      <main className="w-full max-w-[440px] z-10 flex flex-col items-center animate-fade-in">
+        {/* Brand Identity / Logo Header */}
+        <header className="flex flex-col items-center mb-stack-lg">
+          <Link to="/" className="flex items-center gap-base mb-stack-sm hover:opacity-80 transition-opacity">
+            <span className="material-symbols-outlined text-[40px] text-primary">inventory_2</span>
+            <span className="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">StockFlow</span>
+          </Link>
+          <h1 className="font-display-sm text-display-sm text-on-surface text-center">Create an account</h1>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-base text-center">Join your warehouse team on StockFlow</p>
+        </header>
+
+        {/* Signup Form Container */}
+        <div className="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-stack-lg shadow-[0_1px_3px_rgba(0,0,0,0.05),0_10px_15px_-3px_rgba(0,0,0,0.05)]">
+          <form className="flex flex-col gap-stack-md" onSubmit={handleSubmit}>
             {error && (
-              <div className="p-3 rounded-lg bg-danger-50 dark:bg-danger-900/30 border border-danger-200 dark:border-danger-800 text-danger-600 dark:text-danger-400 text-sm">
+              <div className="p-3 rounded-lg bg-error-container/20 border border-error/20 text-error text-sm text-center">
                 {error}
               </div>
             )}
-            
-            <div>
-              <label className="label">Full Name</label>
-              <input
-                type="text"
-                required
-                className="input"
-                placeholder="Jane Doe"
-                value={form.full_name}
-                onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-              />
+
+            {/* Full Name Field */}
+            <div className="flex flex-col gap-base">
+              <label className="font-label-md text-label-md text-on-surface-variant px-base" htmlFor="name">Full Name</label>
+              <div className="relative group">
+                <span className="material-symbols-outlined absolute left-stack-sm top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+                <input 
+                  id="name" 
+                  type="text" 
+                  required 
+                  placeholder="John Doe" 
+                  className="w-full h-12 pl-10 pr-stack-sm rounded-lg border border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md text-body-md text-on-surface"
+                  value={form.full_name}
+                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="label">Email address</label>
-              <input
-                type="email"
-                required
-                className="input"
-                placeholder="jane@example.com"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-              />
+            {/* Work Email Field */}
+            <div className="flex flex-col gap-base">
+              <label className="font-label-md text-label-md text-on-surface-variant px-base" htmlFor="email">Work Email</label>
+              <div className="relative group">
+                <span className="material-symbols-outlined absolute left-stack-sm top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+                <input 
+                  id="email" 
+                  type="email" 
+                  required 
+                  placeholder="name@company.com" 
+                  className="w-full h-12 pl-10 pr-stack-sm rounded-lg border border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md text-body-md text-on-surface"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="label">Password</label>
-              <input
-                type="password"
-                required
-                className="input"
-                placeholder="••••••••"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-              />
+            {/* Password Field */}
+            <div className="flex flex-col gap-base">
+              <label className="font-label-md text-label-md text-on-surface-variant px-base" htmlFor="password">Password</label>
+              <div className="relative group">
+                <span className="material-symbols-outlined absolute left-stack-sm top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+                <input 
+                  id="password" 
+                  type="password" 
+                  required 
+                  placeholder="••••••••" 
+                  className="w-full h-12 pl-10 pr-10 rounded-lg border border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md text-body-md text-on-surface"
+                  value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="label">Confirm Password</label>
-              <input
-                type="password"
-                required
-                className="input"
-                placeholder="••••••••"
-                value={form.confirm}
-                onChange={(e) => setForm({ ...form, confirm: e.target.value })}
-              />
+            {/* Confirm Password Field */}
+            <div className="flex flex-col gap-base">
+              <label className="font-label-md text-label-md text-on-surface-variant px-base" htmlFor="confirm_password">Confirm Password</label>
+              <div className="relative group">
+                <span className="material-symbols-outlined absolute left-stack-sm top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock_reset</span>
+                <input 
+                  id="confirm_password" 
+                  type="password" 
+                  required 
+                  placeholder="••••••••" 
+                  className="w-full h-12 pl-10 pr-10 rounded-lg border border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-body-md text-body-md text-on-surface"
+                  value={form.confirm}
+                  onChange={(e) => setForm({ ...form, confirm: e.target.value })}
+                />
+              </div>
             </div>
 
             {/* Password strength indicators */}
             {form.password.length > 0 && (
-              <div className="space-y-1 mt-2 text-xs">
-                <div className={`flex items-center gap-1.5 ${isLength ? 'text-green-600 dark:text-green-400' : 'text-surface-500'}`}>
-                  {isLength ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+              <div className="space-y-1 mt-2 text-[11px] px-base">
+                <div className={`flex items-center gap-1.5 ${isLength ? 'text-secondary dark:text-secondary-fixed' : 'text-surface-500'}`}>
+                  <span className="material-symbols-outlined text-[14px]">{isLength ? 'check' : 'close'}</span>
                   <span>At least 8 characters</span>
                 </div>
-                <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-green-600 dark:text-green-400' : 'text-surface-500'}`}>
-                  {hasNumber ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-secondary dark:text-secondary-fixed' : 'text-surface-500'}`}>
+                  <span className="material-symbols-outlined text-[14px]">{hasNumber ? 'check' : 'close'}</span>
                   <span>Contains a number</span>
                 </div>
                 {form.confirm.length > 0 && (
-                  <div className={`flex items-center gap-1.5 ${passwordsMatch ? 'text-green-600 dark:text-green-400' : 'text-surface-500'}`}>
-                    {passwordsMatch ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                  <div className={`flex items-center gap-1.5 ${passwordsMatch ? 'text-secondary dark:text-secondary-fixed' : 'text-surface-500'}`}>
+                    <span className="material-symbols-outlined text-[14px]">{passwordsMatch ? 'check' : 'close'}</span>
                     <span>Passwords match</span>
                   </div>
                 )}
               </div>
             )}
 
-            <button
-              type="submit"
+            {/* Terms & Privacy Checkbox */}
+            <div className="flex items-start gap-stack-sm py-base px-base">
+              <div className="relative flex items-center h-5">
+                <input 
+                  id="terms" 
+                  type="checkbox" 
+                  required
+                  className="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer transition-all" 
+                />
+              </div>
+              <label htmlFor="terms" className="font-body-sm text-body-sm text-on-surface-variant leading-tight">
+                I agree to the <a href="#" className="text-primary hover:underline font-semibold">Terms of Service</a> and <a href="#" className="text-primary hover:underline font-semibold">Privacy Policy</a>.
+              </label>
+            </div>
+
+            {/* Primary CTA */}
+            <button 
+              type="submit" 
               disabled={loading || !isLength || !passwordsMatch}
-              className="btn-primary w-full flex items-center justify-center gap-2 py-2.5 mt-6"
+              className="w-full h-12 mt-base flex items-center justify-center bg-primary text-on-primary rounded-lg font-headline-md text-headline-md shadow-lg shadow-primary/20 hover:bg-primary-container active:scale-[0.98] transition-all duration-200"
             >
-              {loading ? 'Creating account...' : 'Create account'}
-              {!loading && <ArrowRight className="w-4 h-4" />}
+              {loading ? 'Creating account...' : 'Create Account'}
             </button>
+
+            {/* Social Divider */}
+            <div className="relative flex items-center py-stack-md">
+              <div className="flex-grow border-t border-outline-variant/30"></div>
+              <span className="flex-shrink mx-stack-md text-label-md font-label-md text-outline uppercase tracking-widest">or sign up with</span>
+              <div className="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+
+            {/* Social Action Buttons */}
+            <div className="grid grid-cols-2 gap-stack-sm">
+              <button type="button" className="flex items-center justify-center gap-stack-sm h-11 border border-outline-variant bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors active:scale-95 duration-100">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeJp5b6jv_PAZ9hL6n-Ql4bnGTa0Y4y09C9STzmjmGGBEKv6kqkPNptGnU9TtREIbaZEv90_y8ySrN0jaDs9Q9p3QuEyJPCPD2WubAHwayuqYbapleajcSs_zReuZsyXAGWSZw4gR7lFiYCKrDnQl5zIV82a9Pg1gFFr-3-eba2lWr5zbSEQ7hsvEabI120daxbhLEc1tsDV1F3VJhRQIitftAnnlPxXENr1ZJukmdu7bv8LYiWhZ3LXrQQFaZY0P-bg8_l2WGjYP3" alt="Google" className="w-4 h-4"/>
+                <span className="font-label-md text-label-md text-on-surface">Google</span>
+              </button>
+              <button type="button" className="flex items-center justify-center gap-stack-sm h-11 border border-outline-variant bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors active:scale-95 duration-100">
+                <span className="material-symbols-outlined text-[18px]">terminal</span>
+                <span className="font-label-md text-label-md text-on-surface">SSO</span>
+              </button>
+            </div>
           </form>
         </div>
-      </div>
+
+        {/* Footer Link */}
+        <footer className="mt-stack-lg z-10 animate-fade-in">
+          <p className="font-body-md text-body-md text-on-surface-variant">
+            Already have an account?{' '}
+            <Link to="/login" className="text-primary font-semibold hover:underline decoration-2 underline-offset-4">Log in</Link>
+          </p>
+        </footer>
+
+        {/* Security Badge */}
+        <div className="mt-stack-lg flex items-center gap-base text-outline opacity-60 z-10 animate-fade-in">
+          <span className="material-symbols-outlined text-[16px]">shield</span>
+          <span className="font-label-md text-label-md">SSO & Enterprise Grade Encryption</span>
+        </div>
+      </main>
     </div>
   );
 }

@@ -27,6 +27,8 @@ def create_customer(
         full_name=customer.full_name,
         email=customer.email.lower(),
         phone=customer.phone,
+        company_name=customer.company_name,
+        is_active=customer.is_active,
     )
     db.add(db_customer)
     db.commit()
